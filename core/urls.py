@@ -61,7 +61,7 @@ urlpatterns = [
         name='expense-dashboard'
     ),
     path(
-        'meter-points/<slug:identifier>/',
+        'meter-points/<slug:account>/',
         MeterPointView.as_view(),
         name='meter-point-view-'
     ),

@@ -8,6 +8,7 @@
                 <thead class='thead-dark'>
                 <tr>
                     <th scope='col' class='text-nowrap'>Account</th>
+                    <th scope='col' class='text-nowrap'>Supplier</th>
                     <th scope='col' class='text-nowrap'>Smart Card Number</th>
                     <th scope='col' class='text-nowrap'>Identifier</th>
                     <th scope='col' class='text-nowrap'>Utility Market</th>
@@ -18,6 +19,7 @@
                 <tbody>
                 <tr>
                     <th scope='row'>{{ meterPoint.account  }}</th>
+                    <td class='text-nowrap'>{{ meterPoint.get_supplier_display }}</td>
                     <td class='text-nowrap'>{{ meterPoint.smartCardNumber }}</td>
                     <td class='text-nowrap'>{{ meterPoint.identifier }}</td>
                     <td class='text-nowrap'>{{ meterPoint.utilityMarket }}</td>
@@ -122,11 +124,11 @@
         <div class="row mt-5">
             <div class="col">
                 <a class="btn btn btn-outline-dark btn-block"
-                   href="/meter-points/{{ meterPoint.identifier }}/?tab=payments" role="button">Payments</a>
+                   href="/meter-points/{{ meterPoint.account }}/?tab=payments" role="button">Payments</a>
             </div>
             <div class="col">
                 <a class="btn btn btn-outline-dark btn-block"
-                   href="/meter-points/{{ meterPoint.identifier }}/?tab=readings" role="button">Readings</a>
+                   href="/meter-points/{{ meterPoint.account }}/?tab=readings" role="button">Readings</a>
             </div>
         </div>
 

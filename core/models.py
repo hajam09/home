@@ -125,6 +125,11 @@ class InventoryItem(models.Model):
 
 
 class MeterPoint(models.Model):
+    class Supplier(models.TextChoices):
+        BRITISH_GAS = 'BRITISH_GAS', _('British Gas')
+        SCOTTISH_POWER = 'SCOTTISH_POWER', _('Scottish Power')
+        OTHER = 'OTHER', _('Other')
+
     class UtilityMarket(models.TextChoices):
         ELECTRICITY = 'ELECTRICITY', _('Electricity')
         GAS = 'GAS', _('Gas')
@@ -135,9 +140,10 @@ class MeterPoint(models.Model):
         SAFEGUARD_PAYG = 'SAFEGUARD_PAYG', _('Safeguard PAYG')
         OTHER = 'OTHER', _('Other')
 
-    account = models.CharField(max_length=64, null=True)
+    account = models.CharField(max_length=64)
     smartCardNumber = models.CharField(max_length=64)
-    identifier = models.CharField(max_length=64, unique=True)
+    supplier = models.CharField(max_length=64, choices=Supplier.choices)
+    identifier = models.CharField(max_length=64)
     utilityMarket = models.CharField(max_length=64, choices=UtilityMarket.choices)
     tariff = models.CharField(max_length=64, choices=Tariff.choices)
 
@@ -146,7 +152,7 @@ class MeterPoint(models.Model):
         verbose_name_plural = 'Meter Points'
 
     def __str__(self):
-        return f'{self.utilityMarket} - {self.identifier}'
+        return f'{self.supplier} - {self.utilityMarket} - {self.identifier}'
 
 
 class EnergyPayment(models.Model):

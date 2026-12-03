@@ -118,6 +118,7 @@ class EnergyPaymentAdmin(admin.ModelAdmin):
         'topUpCode',
         'meterPoint__smartCardNumber',
         'meterPoint__identifier',
+        'meterPoint__supplier',
         'meterPoint__utilityMarket',
     )
 
@@ -137,6 +138,7 @@ class MeterPointAdmin(admin.ModelAdmin):
     list_display = [
         'account',
         'smartCardNumber',
+        'supplier',
         'identifier',
         'utilityMarket',
         'tariff',
@@ -153,6 +155,7 @@ class MeterReadingAdmin(admin.ModelAdmin):
     search_fields = (
         'meterPoint__smartCardNumber',
         'meterPoint__identifier',
+        'meterPoint__supplier',
         'meterPoint__utilityMarket',
     )
 

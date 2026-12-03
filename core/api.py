@@ -713,11 +713,11 @@ class MeterPointListAPI(ListAPIView):
 
 class EnergyPaymentListAPI(ListAPIView):
     class EnergyPaymentSerializer(serializers.ModelSerializer):
-        meterPointIdentifier = serializers.CharField(source='meterPoint.identifier', read_only=True)
+        meterPointAccount = serializers.CharField(source='meterPoint.account', read_only=True)
 
         class Meta:
             model = EnergyPayment
-            fields = ['id', 'date', 'time', 'channel', 'topUpCode', 'amount', 'meterPointIdentifier']
+            fields = ['id', 'date', 'time', 'channel', 'topUpCode', 'amount', 'meterPointAccount']
 
     queryset = EnergyPayment.objects.all().order_by('date', 'time', 'id')
     serializer_class = EnergyPaymentSerializer
@@ -726,11 +726,11 @@ class EnergyPaymentListAPI(ListAPIView):
 
 class MeterReadingListAPI(ListAPIView):
     class MeterReadingSerializer(serializers.ModelSerializer):
-        meterPointIdentifier = serializers.CharField(source='meterPoint.identifier', read_only=True)
+        meterPointAccount = serializers.CharField(source='meterPoint.account', read_only=True)
 
         class Meta:
             model = MeterReading
-            fields = ['id', 'date', 'reading', 'meterPointIdentifier']
+            fields = ['id', 'date', 'reading', 'meterPointAccount']
 
     queryset = MeterReading.objects.all().order_by('date', 'id')
     serializer_class = MeterReadingSerializer

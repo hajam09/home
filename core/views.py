@@ -105,7 +105,7 @@ class MeterPointView(View):
 
     def dispatch(self, request, *args, **kwargs):
         self.tab = request.GET.get('tab', 'payments')
-        self.meterPoint = MeterPoint.objects.get(identifier=kwargs.get('identifier'))
+        self.meterPoint = MeterPoint.objects.get(account=kwargs.get('account'))
 
         if self.tab == 'payments':
             self.table = EnergyPayment.objects.filter(meterPoint=self.meterPoint)
@@ -115,7 +115,7 @@ class MeterPointView(View):
             self.columns = {'date', 'reading'}
         return super().dispatch(request, *args, **kwargs)
 
-    def get(self, request, identifier):
+    def get(self, request, account):
         context = {
             'meterPoint': self.meterPoint,
             'table': self.table,
@@ -140,7 +140,7 @@ class MeterPointView(View):
             }
             return data
 
-    def post(self, request, identifier):
+    def post(self, request, account):
         context = {
             'meterPoint': self.meterPoint,
             'table': self.table,

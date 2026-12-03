@@ -132,6 +132,7 @@ class Command(BaseCommand):
                 MeterPoint(
                     account=item.get('account'),
                     smartCardNumber=item.get('smartCardNumber'),
+                    supplier=item.get('supplier'),
                     identifier=item.get('identifier'),
                     utilityMarket=item.get('utilityMarket'),
                     tariff=item.get('tariff'),
@@ -142,7 +143,7 @@ class Command(BaseCommand):
         )
         self.log(f'Fetched {len(meterPoints)} MeterPoint objects.')
         self.meterPoints = {
-            mp.identifier: mp
+            mp.account: mp
             for mp in MeterPoint.objects.all()
         }
 
@@ -156,7 +157,7 @@ class Command(BaseCommand):
                     channel=item.get('channel'),
                     topUpCode=item.get('topUpCode'),
                     amount=item.get('amount'),
-                    meterPoint=self.meterPoints.get(item.get('meterPointIdentifier')),
+                    meterPoint=self.meterPoints.get(item.get('meterPointAccount')),
                 )
                 for item in self.request('energy-payments/')
             ]
@@ -168,7 +169,7 @@ class Command(BaseCommand):
         meterReadings = MeterReading.objects.bulk_create(
             [
                 MeterReading(
-                    meterPoint=self.meterPoints.get(item.get('meterPointIdentifier')),
+                    meterPoint=self.meterPoints.get(item.get('meterPointAccount')),
                     date=item.get('date'),
                     reading=item.get('reading'),
                 )
