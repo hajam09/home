@@ -53,7 +53,7 @@ class CatPurchasesAdmin(admin.ModelAdmin):
     )
 
     def pricePerKg(self, obj):
-        if obj.item == CatPurchases.Item.FOOD:
+        if obj.item in [CatPurchases.Item.WET_FOOD, CatPurchases.Item.DRY_FOOD]:
             weight_in_kg = obj.pouchPerBox * obj.unitWeight * obj.quantity / 1000
             return str(round(float(obj.price) / weight_in_kg, 2))
         elif obj.item == CatPurchases.Item.FLEA:

@@ -33,6 +33,7 @@ class CatPurchases(models.Model):
 
     class Brand(models.TextChoices):
         PURINA_ONE = 'PURINA_ONE', _('PurinaOne')
+        IAMS = 'IAMS', _('Iams')
         FELIX = 'FELIX', _('Felix')
         WHISKAS = 'WHISKAS', _('Whiskas')
         FRONTLINE = 'FRONTLINE', _('Frontline')
@@ -40,7 +41,8 @@ class CatPurchases(models.Model):
         OTHER = 'OTHER', _('Other')
 
     class Item(models.TextChoices):
-        FOOD = 'FOOD', _('Food')
+        WET_FOOD = 'WET_FOOD', _('Wet Food')
+        DRY_FOOD = 'DRY_FOOD', _('Dry Food')
         FLEA = 'FLEA', _('Flea')
         WORMER = 'WORMER', _('Wormer')
         OTHER = 'OTHER', _('Other')
