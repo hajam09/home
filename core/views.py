@@ -73,13 +73,12 @@ def indexView(request):
                 'totalObjects': appTotalObjects,
             })
 
-    context = {
+    return render(request, 'core/index.html', {
         'apps': appData,
         'totalApps': len(appData),
         'totalModels': totalModels,
         'generatedAt': now(),
-    }
-    return render(request, 'core/index.html', context)
+    })
 
 
 @login_required
@@ -225,11 +224,10 @@ def goalAndTasks(request):
             Goal.objects.create(name=request.POST.get('name'))
             return redirect(request.path)
 
-    context = {
+    return render(request, 'core/goals-and-tasks.html', {
         'goals': goals,
         'goal': goal,
-    }
-    return render(request, 'core/goals-and-tasks.html', context)
+    })
 
 
 def events(request):
@@ -244,7 +242,9 @@ def events(request):
     else:
         form = EventForm(instance=event) if event else EventForm()
 
-    return render(request, 'core/events.html', {'form': form})
+    return render(request, 'core/events.html', {
+        'form': form
+    })
 
 
 def generator(request):
