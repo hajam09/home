@@ -304,3 +304,4 @@ class Expense(models.Model):
                 name='idxExpenseRetailerCategoryPriceDate',
             ),
         ]
+        
